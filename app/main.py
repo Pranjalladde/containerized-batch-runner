@@ -1,0 +1,33 @@
+import logging 
+from datetime import datetime
+from pathlib import Path
+from tasks.fetch_records import fetch_records
+from tasks.process_records import process_batch
+
+def setup_logging():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s"
+    )
+
+
+def main():
+    setup_logging()
+    logging.info("Containerized Batch Runner started")
+    logging.info(f"Execution time: {datetime.now()}")
+
+    logging.info("Batch processing application initialized")
+    logging.info("Containerized Batch runner Completed")
+
+
+    file_path = Path(__file__).resolve().parent.parent / "data" / "customers.csv"
+
+    records = fetch_records(file_path)
+
+    processed_count = process_batch(records)
+
+    logging.info("Total records processed: %s", processed_count)
+
+
+if __name__ == "__main__":
+    main()
