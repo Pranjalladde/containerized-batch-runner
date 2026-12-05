@@ -2,8 +2,7 @@ import logging
 from datetime import datetime
 from pathlib import Path
 from tasks.fetch_records import fetch_records
-from tasks.process_records import process_batch
-
+from tasks.process_records import process_records_in_batches
 def setup_logging():
     logging.basicConfig(
         level=logging.INFO,
@@ -24,7 +23,7 @@ def main():
 
     records = fetch_records(file_path)
 
-    processed_count = process_batch(records)
+    processed_count = process_records_in_batches(records,batch_size=2)
 
     logging.info("Total records processed: %s", processed_count)
 
